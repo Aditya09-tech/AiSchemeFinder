@@ -1,0 +1,9 @@
+# Runtime dependencies (pinned to the versions this project was tested with)
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+google-genai==3.7.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+sqlalchemy>=2.0.43
+psycopg[binary]>=3.2.9
+pymysql>=1.1.1

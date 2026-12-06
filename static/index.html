@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YojanaAI — Indian Government Scheme Finder</title>
+  <meta name="description" content="Discover Central and State Indian Government welfare schemes, scholarships, subsidies, and loans with AI-powered eligibility matching and verified .gov.in sources." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23312E81'/%3E%3Ccircle cx='18' cy='18' r='8.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='18' cy='18' r='2.5' fill='%2334D399'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <link rel="stylesheet" href="/static/css/auth.css" />
+</head>
+<body>
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="navbar" role="banner">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" aria-label="YojanaAI Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#brandGrad)" />
+            <circle cx="18" cy="18" r="8.5" stroke="#ffffff" stroke-width="1.75" />
+            <circle cx="18" cy="18" r="2.2" fill="#34D399" />
+            <path d="M18 9.5V12.5M18 23.5V26.5M9.5 18H12.5M23.5 18H26.5M12 12L14.1 14.1M21.9 21.9L24 24M24 12L21.9 14.1M14.1 21.9L12 24" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#312E81" />
+                <stop offset="1" stop-color="#059669" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Yojana<span class="brand-accent">AI</span></span>
+          <span class="brand-sub" data-i18n="brand.subtitle">Indian Government Scheme Finder</span>
+        </div>
+      </a>
+
+      <div class="navbar-actions">
+        <div id="healthStatusPill" class="status-pill status-pill--loading" role="status" aria-live="polite" title="Checking system status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-label" data-i18n="status.checking">Checking status...</span>
+        </div>
+
+        <button id="openWizardNavBtn" type="button" class="btn btn-primary btn-sm nav-wizard-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z" />
+          </svg>
+          <span data-i18n="nav.eligibility">Eligibility Matcher</span>
+        </button>
+
+        <div class="lang-select-wrap">
+          <label for="languageSelect" class="sr-only" data-i18n="nav.languageLabel">Select Language</label>
+          <select id="languageSelect" class="select-control select-lang" aria-label="Language">
+            <option value="en">EN · English</option>
+            <option value="hi">HI · हिन्दी</option>
+            <option value="mr">MR · मराठी</option>
+            <option value="ta">TA · தமிழ்</option>
+            <option value="te">TE · తెలుగు</option>
+            <option value="bn">BN · বাংলা</option>
+            <option value="gu">GU · ગુજરાતી</option>
+            <option value="kn">KN · ಕನ್ನಡ</option>
+          </select>
+        </div>
+
+        <div class="nav-user">
+          <span id="navUserName" class="nav-user-name"></span>
+          <button id="logoutBtn" type="button" class="btn btn-outline btn-sm">Log out</button>
+        </div>
+
+        <button id="themeToggleBtn" type="button" class="btn-icon" aria-label="Toggle Light/Dark theme" title="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero & Natural Language Search -->
+    <section class="hero-section">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="container hero-container">
+        <div class="hero-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.badge">Verified .gov.in &amp; .nic.in Portal Links + Gemini Grounding</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n="hero.title">Find the Right Government Scheme for Your Future</h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          Search across Central &amp; State welfare schemes, scholarships, farmer subsidies, and business loans in plain language — or get personalized matches in 4 quick steps.
+        </p>
+
+        <!-- Search Box Card -->
+        <div class="search-panel">
+          <form id="searchForm" class="search-form" novalidate>
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                id="searchInput"
+                type="search"
+                class="search-input"
+                autocomplete="off"
+                data-i18n-placeholder="search.placeholder"
+                placeholder="Describe what you need, e.g. 'OBC engineering student scholarship' or 'solar pump subsidy'..."
+              />
+              <button id="clearSearchBtn" type="button" class="search-clear hidden" aria-label="Clear search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+              <button id="searchSubmitBtn" type="submit" class="btn btn-primary search-submit">
+                <span data-i18n="search.button">Search Schemes</span>
+              </button>
+            </div>
+
+            <div class="search-controls">
+
+              <button id="openWizardHeroBtn" type="button" class="btn btn-outline btn-sm wizard-shortcut-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+                <span data-i18n="search.wizardBtn">4-Step Eligibility Check</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Example Prompt Chips -->
+          <div class="prompt-chips-row">
+            <span class="prompt-chips-label" data-i18n="search.tryLabel">Try asking:</span>
+            <div id="exampleChipsContainer" class="prompt-chips">
+              <!-- Populated dynamically for selected language -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results & Catalog Section -->
+    <section class="results-section">
+      <div class="container">
+        <!-- Context / Search / Match Banner -->
+        <div id="resultsContextBanner" class="results-banner hidden" role="region" aria-live="polite">
+          <div class="results-banner-top">
+            <div class="results-banner-info">
+              <span id="resultsModeBadge" class="mode-badge"></span>
+              <h2 id="resultsBannerTitle" class="results-banner-title"></h2>
+              <p id="resultsBannerSubtitle" class="results-banner-subtitle"></p>
+            </div>
+            <button id="resetResultsBtn" type="button" class="btn btn-ghost btn-sm" data-i18n="results.reset">Reset to All Schemes</button>
+          </div>
+          <div id="resultsSourcesBar" class="sources-bar hidden">
+            <span class="sources-label" data-i18n="common.sources">Official Sources:</span>
+            <div id="resultsSourcesList" class="sources-list"></div>
+          </div>
+        </div>
+
+        <!-- Section Header -->
+        <div class="section-header">
+          <div>
+            <h2 id="catalogHeading" class="section-title" data-i18n="catalog.heading">Browse Government Schemes</h2>
+            <p id="catalogCountText" class="section-meta"></p>
+          </div>
+          <div class="section-actions">
+            <button id="openWizardBannerBtn" type="button" class="btn btn-emerald btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="8.5" cy="7" r="4" />
+                <polyline points="17 11 19 13 23 9" />
+              </svg>
+              <span data-i18n="catalog.personalizeBtn">Personalize Matches</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading Skeletons -->
+        <div id="schemesLoadingGrid" class="schemes-grid hidden" aria-hidden="true">
+          <div class="scheme-card skeleton-card"></div>
+          <div class="scheme-card skeleton-card"></div>
+          <div class="scheme-card skeleton-card"></div>
+          <div class="scheme-card skeleton-card"></div>
+          <div class="scheme-card skeleton-card"></div>
+          <div class="scheme-card skeleton-card"></div>
+        </div>
+
+        <!-- Schemes Grid -->
+        <div id="schemesGrid" class="schemes-grid" aria-live="polite">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </div>
+          <h3 class="empty-title" data-i18n="empty.title">No matching schemes found</h3>
+          <p class="empty-desc" data-i18n="empty.description">Try broadening your search terms, selecting "All India", or searching with different words.</p>
+          <div class="empty-actions">
+            <button id="emptyResetBtn" type="button" class="btn btn-primary btn-sm" data-i18n="empty.resetBtn">Show All Schemes</button>
+            <button id="emptyAskAiBtn" type="button" class="btn btn-outline btn-sm" data-i18n="empty.askAiBtn">Ask AI Assistant</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Trust Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>YojanaAI</strong>
+        <span data-i18n="footer.disclaimer">Always verify final eligibility and deadlines on official .gov.in / .nic.in portals before applying.</span>
+      </div>
+      <div class="footer-meta">
+        <span data-i18n="footer.powered">Built for citizens across India · 8 Regional Languages</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 4-Step Eligibility Matcher Wizard Modal -->
+  <div id="wizardModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wizardTitle">
+    <div class="modal-panel wizard-modal">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker" data-i18n="wizard.kicker">4-Step Eligibility Matcher</span>
+          <h2 id="wizardTitle" class="modal-title" data-i18n="wizard.title">Find Schemes Tailored to You</h2>
+        </div>
+        <button id="closeWizardBtn" type="button" class="btn-icon" aria-label="Close Eligibility Matcher">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Stepper Progress Bar -->
+      <div class="wizard-stepper" aria-label="Wizard Progress">
+        <div class="stepper-item active" data-step="1">
+          <span class="stepper-num">1</span>
+          <span class="stepper-label" data-i18n="wizard.step1Short">Role</span>
+        </div>
+        <div class="stepper-line"></div>
+        <div class="stepper-item" data-step="2">
+          <span class="stepper-num">2</span>
+          <span class="stepper-label" data-i18n="wizard.step2Short">Demographics</span>
+        </div>
+        <div class="stepper-line"></div>
+        <div class="stepper-item" data-step="3">
+          <span class="stepper-num">3</span>
+          <span class="stepper-label" data-i18n="wizard.step3Short">Income &amp; Work</span>
+        </div>
+        <div class="stepper-line"></div>
+        <div class="stepper-item" data-step="4">
+          <span class="stepper-num">4</span>
+          <span class="stepper-label" data-i18n="wizard.step4Short">Review</span>
+        </div>
+      </div>
+
+      <div class="modal-body wizard-body">
+        <!-- Step 1: Role / Category -->
+        <div id="wizardStep1" class="wizard-step">
+          <h3 class="step-heading" data-i18n="wizard.step1Title">Who are you looking schemes for?</h3>
+          <p class="step-sub" data-i18n="wizard.step1Sub">Select your primary category or choose "All Schemes" to check across every domain.</p>
+          <div id="wizardRoleGrid" class="role-cards-grid">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Step 2: Location & Demographics -->
+        <div id="wizardStep2" class="wizard-step hidden">
+          <h3 class="step-heading" data-i18n="wizard.step2Title">Location &amp; Demographics</h3>
+          <p class="step-sub" data-i18n="wizard.step2Sub">State, age, gender, and social category help filter exact Central &amp; State quotas.</p>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="wizState" class="field-label" data-i18n="wizard.stateLabel">State / Union Territory</label>
+              <select id="wizState" class="select-control full-width"></select>
+            </div>
+
+            <div class="form-field">
+              <label for="wizAge" class="field-label" data-i18n="wizard.ageLabel">Age (Years)</label>
+              <input id="wizAge" type="number" min="0" max="120" value="22" class="input-control" />
+            </div>
+
+            <div class="form-field form-field--full">
+              <span class="field-label" data-i18n="wizard.residenceLabel">Area of Residence</span>
+              <div class="pill-radio-group" id="wizResidenceGroup">
+                <button type="button" class="pill-radio active" data-value="rural" data-i18n="wizard.rural">Rural</button>
+                <button type="button" class="pill-radio" data-value="urban" data-i18n="wizard.urban">Urban</button>
+                <button type="button" class="pill-radio" data-value="any" data-i18n="wizard.anyArea">Any / Both</button>
+              </div>
+            </div>
+
+            <div class="form-field form-field--full">
+              <span class="field-label" data-i18n="wizard.genderLabel">Gender</span>
+              <div class="pill-radio-group" id="wizGenderGroup">
+                <button type="button" class="pill-radio active" data-value="female" data-i18n="wizard.female">Female</button>
+                <button type="button" class="pill-radio" data-value="male" data-i18n="wizard.male">Male</button>
+                <button type="button" class="pill-radio" data-value="other" data-i18n="wizard.other">Other</button>
+              </div>
+            </div>
+
+            <div class="form-field form-field--full">
+              <span class="field-label" data-i18n="wizard.socialLabel">Social Category</span>
+              <div class="pill-radio-group" id="wizSocialGroup">
+                <button type="button" class="pill-radio active" data-value="General">General</button>
+                <button type="button" class="pill-radio" data-value="OBC">OBC</button>
+                <button type="button" class="pill-radio" data-value="SC">SC</button>
+                <button type="button" class="pill-radio" data-value="ST">ST</button>
+                <button type="button" class="pill-radio" data-value="EWS">EWS</button>
+                <button type="button" class="pill-radio" data-value="Minority">Minority</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Financial & Occupation -->
+        <div id="wizardStep3" class="wizard-step hidden">
+          <h3 class="step-heading" data-i18n="wizard.step3Title">Household Income &amp; Occupation</h3>
+          <p class="step-sub" data-i18n="wizard.step3Sub">Many scholarships and subsidies have income ceilings and occupation rules.</p>
+
+          <div class="form-grid">
+            <div class="form-field form-field--full">
+              <label for="wizIncome" class="field-label" data-i18n="wizard.incomeLabel">Annual Household Income (INR ₹)</label>
+              <input id="wizIncome" type="number" min="0" step="10000" value="250000" class="input-control" />
+              <div class="income-presets" id="wizIncomePresets">
+                <button type="button" class="preset-chip" data-income="90000">≤ ₹1 Lakh</button>
+                <button type="button" class="preset-chip active" data-income="250000">₹2.5 Lakh</button>
+                <button type="button" class="preset-chip" data-income="500000">₹5 Lakh</button>
+                <button type="button" class="preset-chip" data-income="800000">₹8 Lakh</button>
+                <button type="button" class="preset-chip" data-income="1500000">₹15 Lakh+</button>
+              </div>
+            </div>
+
+            <div class="form-field form-field--full">
+              <label for="wizOccupation" class="field-label" data-i18n="wizard.occupationLabel">Occupation / Specific Situation</label>
+              <input
+                id="wizOccupation"
+                type="text"
+                class="input-control"
+                data-i18n-placeholder="wizard.occupationPlaceholder"
+                placeholder="e.g., B.Tech 2nd year student, 2 acres cotton farmer, bakery startup..."
+              />
+              <div class="occupation-suggestions" id="wizOccupationSuggestions">
+                <button type="button" class="preset-chip" data-occ="B.Tech 2nd year engineering student">B.Tech Student</button>
+                <button type="button" class="preset-chip" data-occ="Small farmer with 2 acres land">2-Acre Farmer</button>
+                <button type="button" class="preset-chip" data-occ="Micro bakery business startup">Bakery MSME</button>
+                <button type="button" class="preset-chip" data-occ="Self-employed woman seeking livelihood support">Women SHG</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Review & Submit -->
+        <div id="wizardStep4" class="wizard-step hidden">
+          <h3 class="step-heading" data-i18n="wizard.step4Title">Review Your Profile</h3>
+          <p class="step-sub" data-i18n="wizard.step4Sub">Verify your details before YojanaAI checks scheme eligibility.</p>
+
+          <div id="wizardReviewCard" class="review-summary-card">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer wizard-footer">
+        <button id="wizardBackBtn" type="button" class="btn btn-outline hidden" data-i18n="wizard.back">Back</button>
+        <div class="wizard-footer-right">
+          <button id="wizardNextBtn" type="button" class="btn btn-primary" data-i18n="wizard.next">Continue</button>
+          <button id="wizardSubmitBtn" type="button" class="btn btn-emerald hidden">
+            <span data-i18n="wizard.submit">Find Eligible Schemes</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Scheme Detail Drawer -->
+  <div id="detailDrawerBackdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="drawerSchemeTitle">
+    <aside class="detail-drawer">
+      <div class="drawer-header">
+        <div class="drawer-header-meta">
+          <div id="drawerBadges" class="card-badges"></div>
+          <h2 id="drawerSchemeTitle" class="drawer-title"></h2>
+          <p id="drawerMinistry" class="drawer-subtitle"></p>
+        </div>
+        <button id="closeDetailDrawerBtn" type="button" class="btn-icon" aria-label="Close scheme details">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="drawerBody" class="drawer-body">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="drawer-footer">
+        <button id="drawerAskAiBtn" type="button" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span data-i18n="drawer.askAi">Ask AI about this scheme</span>
+        </button>
+        <a id="drawerApplyLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
+          <span data-i18n="drawer.applyOfficial">Apply on Official Portal</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Floating AI Chat FAB & Docked Chat Drawer -->
+  <button id="chatFabBtn" type="button" class="chat-fab" aria-label="Open YojanaAI Assistant">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </svg>
+    <span data-i18n="chat.fab">Ask YojanaAI</span>
+  </button>
+
+  <section id="chatDrawer" class="chat-drawer hidden" role="dialog" aria-label="YojanaAI Assistant Chat">
+    <div class="chat-header">
+      <div class="chat-title-wrap">
+        <div class="chat-avatar" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="chat-title" data-i18n="chat.title">YojanaAI Assistant</h2>
+          <span id="chatSubtitle" class="chat-subtitle" data-i18n="chat.subtitle">Grounded in official Indian portals</span>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button id="newChatBtn" type="button" class="btn btn-ghost btn-xs" data-i18n="chat.newChat">New Chat</button>
+        <button id="closeChatBtn" type="button" class="btn-icon btn-icon-sm" aria-label="Close Chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="chatContextBar" class="chat-context-bar hidden">
+      <div class="chat-context-text">
+        <span data-i18n="chat.contextPrefix">Context:</span>
+        <strong id="chatContextName"></strong>
+      </div>
+      <button id="clearChatContextBtn" type="button" class="chat-context-clear" aria-label="Clear scheme context">×</button>
+    </div>
+
+    <div id="chatMessages" class="chat-messages" aria-live="polite">
+      <!-- Populated dynamically -->
+    </div>
+
+    <form id="chatForm" class="chat-input-bar">
+      <label for="chatInput" class="sr-only" data-i18n="chat.inputLabel">Ask a question about Indian government schemes</label>
+      <input
+        id="chatInput"
+        type="text"
+        class="chat-input"
+        autocomplete="off"
+        data-i18n-placeholder="chat.placeholder"
+        placeholder="Ask about eligibility, documents, or deadlines..."
+      />
+      <button id="chatSendBtn" type="submit" class="btn btn-primary btn-sm chat-send-btn" aria-label="Send message">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13" />
+          <polygon points="22 2 15 22 11 13 2 9 22 2" />
+        </svg>
+      </button>
+    </form>
+  </section>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
